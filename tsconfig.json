@@ -27,5 +27,5 @@
     "rootDir": "./lib"
   },
   "include": ["lib/**/*", "test/**/*", "e2e/**/*"],
-  "exclude": ["node_modules"]
+  "exclude": ["node_modules", "test/driver-smoke.cjs"]
 }
