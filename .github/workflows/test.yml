@@ -67,6 +67,8 @@ jobs:
         run: npm ci
       - name: Lint
         run: npm run lint
+      - name: Type-check the default project
+        run: npm exec -- tsc --noEmit -p tsconfig.json
       - name: Test
         run: npm test
       - name: Build
