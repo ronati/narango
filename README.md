@@ -9,6 +9,8 @@
 
 # Installation
 
+Narango requires Node.js 20 or newer for ArangoJS 10.
+
 ```
 npm i @ronatilabs/narango
 ```
@@ -129,6 +131,15 @@ export class MyService {
 ## Local setup
 
 There is a `.nvmrc` file at the project root which indicates the current version used to develop. It works with [`nvm`](https://github.com/nvm-sh/nvm) which is a tool to help you manage the different `node` versions you're using. If you don't already use it, we highly recommend you to give it a try.
+
+To run the driver smoke test, start a disposable ArangoDB instance in a separate terminal:
+
+```sh
+docker run --rm -p 127.0.0.1:8529:8529 -e ARANGO_NO_AUTH=1 arangodb:3.12.14
+```
+
+Once the server is ready, run `npm ci`, `npm run build`, and `npm run test:smoke`.
+The test imports the built package, runs a read-only AQL query through Nest, and closes the module.
 
 ## Commit format
 

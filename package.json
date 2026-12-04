@@ -5,7 +5,7 @@
   "exports": "./dist/index.js",
   "typings": "./dist/index.d.ts",
   "engines": {
-    "node": "^18.0.0"
+    "node": ">=20"
   },
   "files": [
     "dist"
@@ -14,6 +14,7 @@
     "build": "tsc -p tsconfig.build.json",
     "lint": "eslint 'lib/**/*.ts'",
     "test": "jest",
+    "test:smoke": "node --test test/driver-smoke.cjs",
     "test:dev": "jest --watch",
     "prepare": "husky"
   },
